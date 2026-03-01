@@ -11,27 +11,24 @@ module.exports = {
     module: {
       rules: [
         {
-          test: /\.[jt]sx?$/,
-          include: [
-            path.resolve(__dirname, 'src'),
-            path.resolve(__dirname, '../../packages'),
-          ],
-          use: {
-            loader: 'babel-loader',
-            options: {
-              presets: [
-                ['@babel/preset-env', { targets: 'defaults' }],
-                ['@babel/preset-react', { runtime: 'automatic' }],
-                '@babel/preset-typescript',
-              ],
-            },
-          },
-        },
-        {
           test: /\.css$/i,
-          use: ['style-loader', 'css-loader'],
-          sideEffects: true,
+          exclude: [
+            /node_modules\/@vanilla-extract/,
+            /\.vanilla\.css$/i,
+          ],
+          use: [
+            require.resolve('style-loader'),
+            require.resolve('css-loader'),
+          ],
         },
+
+        {
+          test: /\.vanilla\.css$/i,
+          use: [
+            require.resolve('style-loader'),
+            require.resolve('css-loader'),
+          ],
+        }
       ],
     },
     plugins: [new VanillaExtractPlugin()],
