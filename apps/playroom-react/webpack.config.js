@@ -30,6 +30,8 @@ module.exports = {
 
             {
                 test: /\.css$/,
+                // O Playroom ja trata o proprio CSS com esta mesma condicao
+                issuer: { not: [/node_modules\/playroom/] },
                 use: ["style-loader", "css-loader"]
             },
 
