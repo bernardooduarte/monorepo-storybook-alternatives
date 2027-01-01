@@ -15,8 +15,8 @@
   "dependencies": {
     "@acme/ui-react": "workspace:*",
     "@acme/ui-tokens": "workspace:*",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "react-styleguidist": "^13.1.4"
